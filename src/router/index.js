@@ -9,6 +9,32 @@ const router = createRouter({
       name: 'home',
       component: HomeView,
     },
+    {
+      path: '/predmety',
+      name: 'subjects',
+      component: () => import('../views/SubjectsView.vue'),
+    },
+    {
+      path: '/predmety/:id',
+      name: 'subject-detail',
+      component: () => import('../views/SubjectDetailView.vue'),
+      props: true,
+    },
+    {
+      path: '/terminy',
+      name: 'deadlines',
+      component: () => import('../views/DeadlinesView.vue'),
+    },
+    {
+      path: '/znamky',
+      name: 'grades',
+      component: () => import('../views/GradesView.vue'),
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/NotFoundView.vue'),
+    },
   ],
 })
 

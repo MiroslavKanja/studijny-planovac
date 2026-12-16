@@ -1,11 +1,13 @@
 <script setup>
 import { RouterView } from 'vue-router'
+import AppNavigation from './components/AppNavigation.vue'
 </script>
 
 <template>
   <header class="app-header">
     <div class="container">
       <span class="logo">Študijný plánovač</span>
+      <AppNavigation />
     </div>
   </header>
 
