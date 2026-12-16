@@ -2,13 +2,13 @@ import { daysFromToday } from '../utils/dates'
 
 export function createSampleSubjects() {
   return [
-    { id: 1, name: 'Programovanie v jazyku C', code: 'PJC', credits: 6, teacher: '', grade: 'B' },
-    { id: 2, name: 'Počítačové systémy', code: 'PS', credits: 5, teacher: '', grade: 'A' },
-    { id: 3, name: 'Frontendové technológie', code: 'FT', credits: 6, teacher: 'Mgr. Matúš Valko, PhD.', grade: null },
-    { id: 4, name: 'Formálne jazyky a automaty', code: 'FJA', credits: 5, teacher: '', grade: null },
+    { id: 1, name: 'Programovanie v jazyku C', code: 'PJC', credits: 3, teacher: '', grade: 'B' },
+    { id: 2, name: 'Počítačové systémy', code: 'PS', credits: 4, teacher: '', grade: 'A' },
+    { id: 3, name: 'Frontendové technológie', code: 'FT', credits: 5, teacher: 'Mgr. Matúš Valko, PhD.', grade: null },
+    { id: 4, name: 'Formálne jazyky a automaty', code: 'FJA', credits: 6, teacher: '', grade: null },
     { id: 5, name: 'Databázové technológie', code: 'DT', credits: 6, teacher: '', grade: null },
-    { id: 6, name: 'Modelovanie a simulácia', code: 'MS', credits: 4, teacher: '', grade: null },
-    { id: 7, name: 'Aplikovaná počítačová grafika', code: 'APG', credits: 5, teacher: '', grade: null },
+    { id: 6, name: 'Modelovanie a simulácia', code: 'MS', credits: 6, teacher: '', grade: null },
+    { id: 7, name: 'Aplikovaná počítačová grafika', code: 'APG', credits: 3, teacher: '', grade: null },
   ]
 }
 
