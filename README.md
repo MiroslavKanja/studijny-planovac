@@ -1,44 +1,66 @@
-# studijny-planovac
+# Študijný plánovač
 
-This template should help get you started developing with Vue 3 in Vite.
+Webová aplikácia na správu štúdia. Študent si v nej eviduje predmety, termíny odovzdaní a skúšok a svoje známky.
+Semestrálny projekt z predmetu Frontendové technológie (UKF Nitra).
 
-## Recommended IDE Setup
+**Ukážka:** https://miroslavkanja.github.io/studijny-planovac/
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Funkcie
 
-## Recommended Browser Setup
+- **Prehľad** – počet predmetov, získané a zapísané kredity, vážený priemer, najbližšie a zmeškané termíny
+- **Predmety** – zoznam predmetov, pridanie, úprava a zmazanie predmetu, detail predmetu s jeho termínmi
+- **Termíny** – zadania, projekty, zápočty a skúšky, filter podľa predmetu a stavu, označenie splnenia
+- **Známky** – známky `A` až `FX` alebo „Zatiaľ nehodnotené“, automatický prepočet priemeru a kreditov
+- Dáta sa ukladajú do `localStorage`, ukážkové dáta sa dajú kedykoľvek obnoviť
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Technológie
 
-## Customize configuration
+- Vue.js 3 – Composition API (`<script setup>`)
+- Vue Router – pomenované cesty, dynamická cesta `/predmety/:id`, stránka 404
+- Pinia – stores `subjects` a `deadlines`
+- HTML5, CSS3 (vlastné štýly bez CSS frameworku)
+- Vite, ESLint
+- GitHub Actions + GitHub Pages
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Štruktúra projektu
 
-## Project Setup
+| Priečinok / súbor | Obsah |
+|---|---|
+| `src/views/` | stránky: `HomeView`, `SubjectsView`, `SubjectDetailView`, `DeadlinesView`, `GradesView`, `NotFoundView` |
+| `src/components/` | komponenty: `AppNavigation`, `SubjectCard`, `SubjectForm`, `DeadlineItem`, `DeadlineForm`, `FilterBar`, `GradeBadge`, `StatCard` |
+| `src/stores/` | Pinia stores – `subjects.js` (predmety a známky), `deadlines.js` (termíny) |
+| `src/router/index.js` | definícia ciest |
+| `src/utils/grades.js` | stupnica známok, vážený priemer, kredity |
+| `src/utils/dates.js` | práca s dátumami |
+| `src/data/sampleData.js` | ukážkové predmety a termíny |
+
+## Výpočet priemeru
+
+Známky majú hodnoty `A = 1,0`, `B = 1,5`, `C = 2,0`, `D = 2,5`, `E = 3,0`, `FX = 4,0`.
+
+Vážený priemer sa počíta len z ohodnotených predmetov:
+
+```
+priemer = Σ (hodnota známky × kredity) / Σ kredity
+```
+
+Kredity za predmet so známkou `FX` sa nezarátavajú do získaných kreditov.
+
+## Spustenie
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
+Kontrola kódu a produkčný build:
 
 ```sh
 npm run lint
+npm run build
 ```
+
+## Nasadenie
+
+Po pushnutí do vetvy `main` workflow `.github/workflows/deploy.yml` zostaví projekt a nasadí ho na GitHub Pages.
+Pri builde sa `index.html` skopíruje aj ako `404.html`, aby fungovalo obnovenie stránky aj na podstránkach.

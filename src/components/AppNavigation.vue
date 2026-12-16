@@ -1,5 +1,7 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
+
+const route = useRoute()
 
 const links = [
   { name: 'home', label: 'Prehľad' },
@@ -7,6 +9,10 @@ const links = [
   { name: 'deadlines', label: 'Termíny' },
   { name: 'grades', label: 'Známky' },
 ]
+
+function isActive(link) {
+  return route.name === link.name || (link.name === 'subjects' && route.name === 'subject-detail')
+}
 </script>
 
 <template>
@@ -16,6 +22,7 @@ const links = [
       :key="link.name"
       :to="{ name: link.name }"
       class="nav-link"
+      :class="{ active: isActive(link) }"
     >
       {{ link.label }}
     </RouterLink>
@@ -40,7 +47,7 @@ const links = [
   background: rgba(255, 255, 255, 0.15);
 }
 
-.nav-link.router-link-exact-active {
+.nav-link.active {
   background: #fff;
   color: var(--color-primary);
   font-weight: 600;
