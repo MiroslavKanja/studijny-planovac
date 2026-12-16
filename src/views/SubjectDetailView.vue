@@ -1,9 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useSubjectsStore } from '../stores/subjects'
 import { useDeadlinesStore } from '../stores/deadlines'
 import DeadlineItem from '../components/DeadlineItem.vue'
+import DeadlineForm from '../components/DeadlineForm.vue'
 import GradeBadge from '../components/GradeBadge.vue'
+import SubjectForm from '../components/SubjectForm.vue'
 
 const props = defineProps({
   id: {
@@ -17,13 +19,38 @@ const deadlinesStore = useDeadlinesStore()
 
 const subject = computed(() => subjectsStore.getSubject(props.id))
 const deadlines = computed(() => deadlinesStore.deadlinesOfSubject(props.id))
+
+const showSubjectForm = ref(false)
+const showDeadlineForm = ref(false)
+
+function saveSubject(data) {
+  subjectsStore.updateSubject(subject.value.id, data)
+  showSubjectForm.value = false
+}
+
+function saveDeadline(data) {
+  deadlinesStore.addDeadline(data)
+  showDeadlineForm.value = false
+}
 </script>
 
 <template>
   <RouterLink :to="{ name: 'subjects' }" class="back-link">← Späť na predmety</RouterLink>
 
   <template v-if="subject">
-    <h1>{{ subject.name }}</h1>
+    <div class="page-header">
+      <h1>{{ subject.name }}</h1>
+      <button v-if="!showSubjectForm" class="btn btn-outline" @click="showSubjectForm = true">
+        Upraviť predmet
+      </button>
+    </div>
+
+    <SubjectForm
+      v-if="showSubjectForm"
+      :subject="subject"
+      @save="saveSubject"
+      @cancel="showSubjectForm = false"
+    />
 
     <div class="card">
       <dl class="details">
@@ -38,7 +65,20 @@ const deadlines = computed(() => deadlinesStore.deadlinesOfSubject(props.id))
       </dl>
     </div>
 
-    <h2>Termíny</h2>
+    <div class="page-header deadlines-header">
+      <h2>Termíny</h2>
+      <button v-if="!showDeadlineForm" class="btn" @click="showDeadlineForm = true">
+        + Pridať termín
+      </button>
+    </div>
+
+    <DeadlineForm
+      v-if="showDeadlineForm"
+      :subjects="subjectsStore.subjects"
+      :default-subject-id="subject.id"
+      @save="saveDeadline"
+      @cancel="showDeadlineForm = false"
+    />
 
     <p v-if="deadlines.length === 0" class="card muted">Tento predmet nemá žiadne termíny.</p>
 
@@ -73,6 +113,14 @@ const deadlines = computed(() => deadlinesStore.deadlinesOfSubject(props.id))
 }
 
 .details dd {
+  margin: 0;
+}
+
+.deadlines-header {
+  margin-top: 1.5rem;
+}
+
+.deadlines-header h2 {
   margin: 0;
 }
 </style>

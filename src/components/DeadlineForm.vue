@@ -6,6 +6,10 @@ const props = defineProps({
     type: Array,
     required: true,
   },
+  defaultSubjectId: {
+    type: Number,
+    default: null,
+  },
 })
 
 const emit = defineEmits(['save', 'cancel'])
@@ -13,7 +17,7 @@ const emit = defineEmits(['save', 'cancel'])
 const types = ['Zadanie', 'Projekt', 'Zápočet', 'Skúška']
 
 const title = ref('')
-const subjectId = ref(props.subjects[0]?.id ?? null)
+const subjectId = ref(props.defaultSubjectId ?? props.subjects[0]?.id ?? null)
 const date = ref('')
 const type = ref(types[0])
 const error = ref('')
