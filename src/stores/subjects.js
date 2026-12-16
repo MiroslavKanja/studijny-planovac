@@ -22,6 +22,10 @@ export const useSubjectsStore = defineStore('subjects', () => {
     return subjects.value.find((subject) => subject.id === Number(id))
   }
 
+  function subjectName(id) {
+    return getSubject(id)?.name ?? 'Neznámy predmet'
+  }
+
   function addSubject(subject) {
     subjects.value.push({ grade: null, ...subject, id: Date.now() })
   }
@@ -58,6 +62,7 @@ export const useSubjectsStore = defineStore('subjects', () => {
     gainedCredits,
     average,
     getSubject,
+    subjectName,
     addSubject,
     updateSubject,
     setGrade,

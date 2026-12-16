@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useSubjectsStore } from '../stores/subjects'
+import { useDeadlinesStore } from '../stores/deadlines'
+import DeadlineItem from '../components/DeadlineItem.vue'
 
 const props = defineProps({
   id: {
@@ -10,8 +12,16 @@ const props = defineProps({
 })
 
 const subjectsStore = useSubjectsStore()
+const deadlinesStore = useDeadlinesStore()
 
 const subject = computed(() => subjectsStore.getSubject(props.id))
+const deadlines = computed(() => deadlinesStore.deadlinesOfSubject(props.id))
+
+function deleteDeadline(deadline) {
+  if (confirm(`Naozaj chceš zmazať termín ${deadline.title}?`)) {
+    deadlinesStore.removeDeadline(deadline.id)
+  }
+}
 </script>
 
 <template>
@@ -31,6 +41,20 @@ const subject = computed(() => subjectsStore.getSubject(props.id))
         <dt>Známka</dt>
         <dd>{{ subject.grade ?? 'Zatiaľ nehodnotené' }}</dd>
       </dl>
+    </div>
+
+    <h2>Termíny</h2>
+
+    <p v-if="deadlines.length === 0" class="card muted">Tento predmet nemá žiadne termíny.</p>
+
+    <div v-else class="list">
+      <DeadlineItem
+        v-for="deadline in deadlines"
+        :key="deadline.id"
+        :deadline="deadline"
+        @toggle="deadlinesStore.toggleDeadline"
+        @delete="deleteDeadline"
+      />
     </div>
   </template>
 
