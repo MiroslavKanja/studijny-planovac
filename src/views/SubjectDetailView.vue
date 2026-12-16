@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useSubjectsStore } from '../stores/subjects'
 import { useDeadlinesStore } from '../stores/deadlines'
 import DeadlineItem from '../components/DeadlineItem.vue'
+import GradeBadge from '../components/GradeBadge.vue'
 
 const props = defineProps({
   id: {
@@ -39,7 +40,7 @@ function deleteDeadline(deadline) {
         <dt>Vyučujúci</dt>
         <dd>{{ subject.teacher || '–' }}</dd>
         <dt>Známka</dt>
-        <dd>{{ subject.grade ?? 'Zatiaľ nehodnotené' }}</dd>
+        <dd><GradeBadge :grade="subject.grade" /></dd>
       </dl>
     </div>
 

@@ -1,4 +1,6 @@
 <script setup>
+import GradeBadge from './GradeBadge.vue'
+
 defineProps({
   subject: {
     type: Object,
@@ -23,7 +25,7 @@ const emit = defineEmits(['edit', 'delete'])
     </h3>
 
     <p class="muted">{{ subject.teacher || 'Vyučujúci nezadaný' }}</p>
-    <p>Známka: <strong>{{ subject.grade ?? 'Zatiaľ nehodnotené' }}</strong></p>
+    <p>Známka: <GradeBadge :grade="subject.grade" /></p>
 
     <div class="actions">
       <button class="btn btn-small btn-outline" @click="emit('edit', subject)">Upraviť</button>
