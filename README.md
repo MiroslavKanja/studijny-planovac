@@ -32,7 +32,9 @@ Semestrálny projekt z predmetu Frontendové technológie (UKF Nitra).
 | `src/router/index.js` | definícia ciest |
 | `src/utils/grades.js` | stupnica známok, vážený priemer, kredity |
 | `src/utils/dates.js` | práca s dátumami |
+| `src/utils/storage.js` | načítanie a ukladanie dát do `localStorage` |
 | `src/data/sampleData.js` | ukážkové predmety a termíny |
+| `src/data/deadlineTypes.js` | typy termínov |
 
 ## Výpočet priemeru
 

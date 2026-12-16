@@ -1,29 +1,27 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { createSampleDeadlines } from '../data/sampleData'
 import { daysFromToday } from '../utils/dates'
+import { loadFromStorage, saveOnChange } from '../utils/storage'
 
 const STORAGE_KEY = 'studijny-planovac-terminy'
 
-function loadDeadlines() {
-  const saved = localStorage.getItem(STORAGE_KEY)
-  return saved ? JSON.parse(saved) : createSampleDeadlines()
-}
-
 export const useDeadlinesStore = defineStore('deadlines', () => {
-  const deadlines = ref(loadDeadlines())
+  const deadlines = ref(loadFromStorage(STORAGE_KEY, createSampleDeadlines))
 
   const sortedDeadlines = computed(() =>
     [...deadlines.value].sort((a, b) => a.date.localeCompare(b.date)),
   )
 
-  const upcomingDeadlines = computed(() =>
-    sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date >= daysFromToday(0)),
-  )
+  const upcomingDeadlines = computed(() => {
+    const today = daysFromToday(0)
+    return sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date >= today)
+  })
 
-  const overdueDeadlines = computed(() =>
-    sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date < daysFromToday(0)),
-  )
+  const overdueDeadlines = computed(() => {
+    const today = daysFromToday(0)
+    return sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date < today)
+  })
 
   function deadlinesOfSubject(subjectId) {
     return sortedDeadlines.value.filter((deadline) => deadline.subjectId === Number(subjectId))
@@ -52,11 +50,7 @@ export const useDeadlinesStore = defineStore('deadlines', () => {
     deadlines.value = createSampleDeadlines()
   }
 
-  watch(
-    deadlines,
-    (value) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value)),
-    { deep: true },
-  )
+  saveOnChange(STORAGE_KEY, deadlines)
 
   return {
     deadlines,

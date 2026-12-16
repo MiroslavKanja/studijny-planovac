@@ -8,18 +8,16 @@ const props = defineProps({
   },
 })
 
-const colorClass = computed(() => {
-  if (props.grade === null) {
-    return 'none'
-  }
-  if (props.grade === 'FX') {
-    return 'fail'
-  }
-  if (props.grade === 'A' || props.grade === 'B') {
-    return 'good'
-  }
-  return 'ok'
-})
+const GRADE_COLORS = {
+  A: 'good',
+  B: 'good',
+  C: 'ok',
+  D: 'ok',
+  E: 'ok',
+  FX: 'fail',
+}
+
+const colorClass = computed(() => GRADE_COLORS[props.grade] ?? 'none')
 </script>
 
 <template>

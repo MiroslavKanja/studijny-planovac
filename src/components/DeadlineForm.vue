@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { DEADLINE_TYPES } from '../data/deadlineTypes'
 
 const props = defineProps({
   subjects: {
@@ -14,12 +15,10 @@ const props = defineProps({
 
 const emit = defineEmits(['save', 'cancel'])
 
-const types = ['Zadanie', 'Projekt', 'Zápočet', 'Skúška']
-
 const title = ref('')
 const subjectId = ref(props.defaultSubjectId ?? props.subjects[0]?.id ?? null)
 const date = ref('')
-const type = ref(types[0])
+const type = ref(DEADLINE_TYPES[0])
 const error = ref('')
 
 function submit() {
@@ -65,7 +64,7 @@ function submit() {
       <div class="field">
         <label for="deadline-type">Typ</label>
         <select id="deadline-type" v-model="type">
-          <option v-for="item in types" :key="item" :value="item">{{ item }}</option>
+          <option v-for="item in DEADLINE_TYPES" :key="item" :value="item">{{ item }}</option>
         </select>
       </div>
       <div class="field">

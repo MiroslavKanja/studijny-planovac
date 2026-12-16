@@ -1,25 +1,25 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { createSampleSubjects } from '../data/sampleData'
 import { enrolledCredits, earnedCredits, weightedAverage } from '../utils/grades'
+import { loadFromStorage, saveOnChange } from '../utils/storage'
 import { useDeadlinesStore } from './deadlines'
 
 const STORAGE_KEY = 'studijny-planovac-predmety'
 
-function loadSubjects() {
-  const saved = localStorage.getItem(STORAGE_KEY)
-  return saved ? JSON.parse(saved) : createSampleSubjects()
-}
-
 export const useSubjectsStore = defineStore('subjects', () => {
-  const subjects = ref(loadSubjects())
+  const subjects = ref(loadFromStorage(STORAGE_KEY, createSampleSubjects))
 
   const totalCredits = computed(() => enrolledCredits(subjects.value))
   const gainedCredits = computed(() => earnedCredits(subjects.value))
   const average = computed(() => weightedAverage(subjects.value))
 
+  const subjectsById = computed(
+    () => new Map(subjects.value.map((subject) => [subject.id, subject])),
+  )
+
   function getSubject(id) {
-    return subjects.value.find((subject) => subject.id === Number(id))
+    return subjectsById.value.get(Number(id))
   }
 
   function subjectName(id) {
@@ -50,11 +50,7 @@ export const useSubjectsStore = defineStore('subjects', () => {
     subjects.value = createSampleSubjects()
   }
 
-  watch(
-    subjects,
-    (value) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value)),
-    { deep: true },
-  )
+  saveOnChange(STORAGE_KEY, subjects)
 
   return {
     subjects,
