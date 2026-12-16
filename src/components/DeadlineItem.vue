@@ -16,6 +16,12 @@ const props = defineProps({
 const emit = defineEmits(['toggle', 'delete'])
 
 const isOverdue = computed(() => !props.deadline.done && props.deadline.date < daysFromToday(0))
+
+function confirmDelete() {
+  if (confirm(`Naozaj chceš zmazať termín ${props.deadline.title}?`)) {
+    emit('delete', props.deadline.id)
+  }
+}
 </script>
 
 <template>
@@ -40,7 +46,7 @@ const isOverdue = computed(() => !props.deadline.done && props.deadline.date < d
       <span v-else-if="deadline.done" class="done-label">Splnené</span>
     </div>
 
-    <button class="btn btn-small btn-outline" @click="emit('delete', deadline)">Zmazať</button>
+    <button class="btn btn-small btn-outline" @click="confirmDelete">Zmazať</button>
   </div>
 </template>
 

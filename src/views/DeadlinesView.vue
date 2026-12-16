@@ -26,12 +26,6 @@ function saveDeadline(data) {
   deadlinesStore.addDeadline(data)
   showForm.value = false
 }
-
-function deleteDeadline(deadline) {
-  if (confirm(`Naozaj chceš zmazať termín ${deadline.title}?`)) {
-    deadlinesStore.removeDeadline(deadline.id)
-  }
-}
 </script>
 
 <template>
@@ -60,7 +54,7 @@ function deleteDeadline(deadline) {
       :deadline="deadline"
       :subject-name="subjectsStore.subjectName(deadline.subjectId)"
       @toggle="deadlinesStore.toggleDeadline"
-      @delete="deleteDeadline"
+      @delete="deadlinesStore.removeDeadline"
     />
   </div>
 </template>

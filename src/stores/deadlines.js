@@ -21,6 +21,10 @@ export const useDeadlinesStore = defineStore('deadlines', () => {
     sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date >= daysFromToday(0)),
   )
 
+  const overdueDeadlines = computed(() =>
+    sortedDeadlines.value.filter((deadline) => !deadline.done && deadline.date < daysFromToday(0)),
+  )
+
   function deadlinesOfSubject(subjectId) {
     return sortedDeadlines.value.filter((deadline) => deadline.subjectId === Number(subjectId))
   }
@@ -58,6 +62,7 @@ export const useDeadlinesStore = defineStore('deadlines', () => {
     deadlines,
     sortedDeadlines,
     upcomingDeadlines,
+    overdueDeadlines,
     deadlinesOfSubject,
     addDeadline,
     toggleDeadline,

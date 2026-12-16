@@ -17,12 +17,6 @@ const deadlinesStore = useDeadlinesStore()
 
 const subject = computed(() => subjectsStore.getSubject(props.id))
 const deadlines = computed(() => deadlinesStore.deadlinesOfSubject(props.id))
-
-function deleteDeadline(deadline) {
-  if (confirm(`Naozaj chceš zmazať termín ${deadline.title}?`)) {
-    deadlinesStore.removeDeadline(deadline.id)
-  }
-}
 </script>
 
 <template>
@@ -54,7 +48,7 @@ function deleteDeadline(deadline) {
         :key="deadline.id"
         :deadline="deadline"
         @toggle="deadlinesStore.toggleDeadline"
-        @delete="deleteDeadline"
+        @delete="deadlinesStore.removeDeadline"
       />
     </div>
   </template>
